@@ -49,6 +49,21 @@ map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
 map("x", "<", "<gv")
 map("x", ">", ">gv")
 
+-- 按语法结构扩选：<C-Space> 往外扩，可视模式 <BS> 往回缩（插入模式的 <C-Space> 归 blink 补全）
+-- 内置的可视模式 an/in 被 mini.ai 占作"下一个文本对象"，这里直接调用它们背后的函数
+local function select_node(dir)
+  return function()
+    local count = vim.v.count1
+    if vim.treesitter.get_parser(nil, nil, { error = false }) then
+      vim.treesitter.select(dir > 0 and "parent" or "child", count)
+    else
+      vim.lsp.buf.selection_range(dir * count)
+    end
+  end
+end
+map({ "n", "x" }, "<C-Space>", select_node(1), { desc = "Expand Selection" })
+map("x", "<BS>", select_node(-1), { desc = "Shrink Selection" })
+
 -- 诊断
 map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line Diagnostics" })
 map("n", "]e", function()
