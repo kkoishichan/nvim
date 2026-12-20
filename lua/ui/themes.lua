@@ -13,6 +13,8 @@ end
 
 ---@type {name:string, colorscheme?:string, bg?:"dark"|"light", before?:fun()}[]
 M.list = {
+  -- 跟随 DMS 壁纸配色；深浅色由 colors/dms.lua 按 DMS 当前模式自行设置
+  { name = "dms" },
   { name = "catppuccin-mocha" },
   { name = "catppuccin-macchiato" },
   { name = "catppuccin-frappe" },

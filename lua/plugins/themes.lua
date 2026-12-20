@@ -1,6 +1,9 @@
 -- 所有主题都懒加载：执行 :colorscheme 时由 lazy.nvim 自动加载对应插件
 -- 主题只负责配色，界面样式和透明由 lua/ui 统一处理，所以这里都用默认的不透明配置
 return {
+  -- DMS 壁纸配色：colors/dms.lua 由 DMS（matugen）生成，依赖这个 base46 分支
+  -- 首次 require("base46") 时由 lazy.nvim 自动加载
+  { "duxlabs-dev/base46", lazy = true },
   {
     "catppuccin/nvim",
     name = "catppuccin",
